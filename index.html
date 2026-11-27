@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#100b25" />
+  <meta name="description" content="一台平板就能玩交換禮物抽籤。抽到誰，下一位就換誰抽。" />
+  <title>交換禮物｜輪流抽籤</title>
+  <style>
+    :root{color-scheme:dark;--bg:#100b25;--panel:#1b1537;--border:rgba(255,255,255,.14);--white:#faf8ff;--muted:#c3bbd7;--a:#ab85ff;--b:#6be4c9;--yellow:#ffd58a;--danger:#ffb2b8;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+    *{box-sizing:border-box}html,body{min-height:100%;margin:0}body{background:radial-gradient(ellipse at 10% 3%,#35215d 0%,transparent 38%),radial-gradient(ellipse at 95% 95%,#154342 0%,transparent 38%),var(--bg);color:var(--white);-webkit-tap-highlight-color:transparent}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+    .app{width:min(1200px,100%);min-height:100dvh;margin:0 auto;display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:36px;padding:clamp(20px,4vw,52px)}
+    .brand{display:flex;flex-direction:column;gap:26px;padding-top:24px}.mark{display:flex;align-items:center;gap:13px;font-size:18px;font-weight:800;letter-spacing:.04em}.logo{width:48px;height:48px;display:grid;place-items:center;border:1px solid #b99bff88;background:#a084ff1e;border-radius:16px;font-size:26px}
+    h1{font-size:clamp(36px,4.2vw,55px);line-height:1.18;letter-spacing:-.045em;margin:0;font-weight:900}h1 span{color:#b6a0ff}.subtitle{color:var(--muted);font-size:16px;line-height:1.9;margin:0}.pill{display:inline-flex;align-items:center;align-self:flex-start;gap:9px;border:1px solid #a98afc70;background:#ae87fb17;color:#e1d5ff;padding:10px 13px;border-radius:99px;font-size:13px;font-weight:700}
+    .steps{margin-top:8px;display:grid;gap:14px}.step{display:flex;gap:12px;align-items:flex-start;color:var(--muted);line-height:1.6;font-size:15px}.step .num{width:27px;height:27px;flex:none;border-radius:50%;display:grid;place-items:center;color:#0d0d1e;background:var(--b);font-weight:900;font-size:13px}.step strong{color:var(--white)}
+    .foot{margin-top:auto;color:#9186b0;font-size:12px;line-height:1.8}.main{min-width:0;display:flex;flex-direction:column;justify-content:center;padding:22px 0}.surface{position:relative;overflow:hidden;background:linear-gradient(150deg,#241c42e8,#16132def);border:1px solid var(--border);border-radius:30px;box-shadow:0 28px 85px #06031377;padding:clamp(24px,4.2vw,50px)}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.eyebrow{font-size:13px;letter-spacing:.16em;font-weight:800;color:var(--b)}.tool-btn{border:1px solid var(--border);background:#fff1;color:var(--white);border-radius:13px;min-height:44px;padding:0 14px;font-size:13px}.tool-btn:hover{background:#fff2}
+    h2{font-size:clamp(29px,3.7vw,42px);line-height:1.22;margin:0 0 12px;letter-spacing:-.04em}.lead{color:var(--muted);line-height:1.85;margin:0 0 24px;font-size:15px}.label{display:block;font-size:14px;font-weight:750;color:#f0e8ff;margin:18px 0 8px}.field{width:100%;min-height:54px;border:1px solid #76658f;background:#100e24;color:#fff;border-radius:13px;padding:13px 16px;outline:none}.field:focus{border-color:var(--b)}textarea.field{resize:vertical;min-height:190px;line-height:1.75;font-size:16px}select.field{cursor:pointer}.hint{font-size:13px;color:var(--muted);margin:7px 0 0;line-height:1.65}.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:26px 0 0}.primary{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;border:0;border-radius:17px;background:linear-gradient(110deg,#c6a6ff,#aa8aff);color:#1d1034;font-weight:900;min-height:66px;padding:16px 21px;box-shadow:0 8px 25px #c29cff27;font-size:19px}.primary:hover{filter:brightness(1.06)}.primary:active{transform:scale(.992)}.secondary{border:1px solid #9b86c6;color:#f3ebff;border-radius:14px;background:#ffffff0a;min-height:48px;padding:9px 16px;font-weight:700}.danger{border-color:#ff97a8;color:var(--danger)}
+    .note{font-size:14px;color:var(--muted);line-height:1.7}.error{color:#ffd2d6;background:#8c313644;border:1px solid #e68d9c66;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;margin-top:15px}.hidden{display:none!important}
+    .progress-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:14px;margin-top:6px}.progress-track{width:100%;height:9px;background:#ffffff15;border-radius:8px;margin:14px 0 33px;overflow:hidden}.progress-fill{height:100%;background:linear-gradient(90deg,#a48dff,#65dfcd);border-radius:8px;transition:width .25s ease}
+    .center{text-align:center}.avatar{display:grid;place-items:center;margin:12px auto 21px;width:108px;height:108px;border-radius:30px;border:2px solid #a58cfc80;background:linear-gradient(135deg,#463476,#273b56);font-size:45px;box-shadow:0 14px 38px #09051e50}.person{font-size:clamp(44px,6vw,76px);line-height:1.16;font-weight:950;overflow-wrap:anywhere;letter-spacing:-.045em;margin:12px 0 16px;color:var(--white)}.person.accent{color:var(--yellow)}.kicker{font-size:17px;color:#dbcafe;font-weight:750}.info{color:var(--muted);line-height:1.85;max-width:40ch;margin:0 auto 30px}.highlight{background:#6be4c91c;color:#b2fff0;border:1px solid #6be4c94d;border-radius:14px;padding:13px 16px;margin:17px auto 26px;font-size:15px;line-height:1.6;font-weight:700;max-width:460px}
+    .result-card{padding:20px 10px 2px}.result-card .person{font-size:clamp(48px,7vw,87px)}.result-description{font-size:16px;color:var(--muted);line-height:1.75}.tiny{font-size:12px;color:#a79bbf;line-height:1.7;margin-top:16px}.check{font-size:72px;margin:13px auto 26px;line-height:1}.chain{background:#0e1328;border:1px solid #d6c1ff3d;border-radius:13px;padding:15px;margin:20px 0;line-height:1.65;color:#ede5ff;font-size:15px;overflow-wrap:anywhere}
+    .modal-backdrop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#070514c9;backdrop-filter:blur(6px);padding:18px}.modal{width:min(580px,100%);max-height:calc(100dvh - 36px);overflow:auto;border-radius:24px;padding:28px;background:#241c42;border:1px solid #bca8e667;box-shadow:0 24px 90px #0008}.modal-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.modal-header h2{font-size:25px;margin:0}.close{width:43px;height:43px;background:#fff1;border:1px solid #fff3;border-radius:12px;color:#fff;font-size:24px}.stats{display:flex;gap:10px;flex-wrap:wrap;color:#d9d2ea;margin:12px 0}.stat{padding:10px 13px;border:1px solid #ffffff24;border-radius:12px;background:#fff1}.rows{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}.rows li{padding:12px 14px;background:#100e24;border-radius:10px;display:flex;justify-content:space-between;gap:9px;overflow-wrap:anywhere}.tag{font-size:12px;color:var(--b)}.warning{border-top:1px solid #fff2;padding-top:22px;margin-top:24px}.modal .label{margin-top:12px}
+    @media(max-width:800px){.app{grid-template-columns:1fr;gap:16px;padding:18px 16px 44px}.brand{padding-top:4px;gap:16px}.brand h1{font-size:clamp(29px,5vw,43px)}.steps,.foot{display:none}.subtitle{font-size:14px}.main{padding:0}.surface{padding:clamp(20px,5vw,32px);border-radius:24px}}@media(max-width:480px){.app{padding:10px 10px 30px}.brand{padding:10px 9px}.logo{width:40px;height:40px;font-size:23px}.pill{font-size:11px}.surface{padding:24px 18px}.person{font-size:48px}.avatar{width:90px;height:90px;font-size:38px}.primary{font-size:18px;min-height:61px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="brand">
+      <div class="mark"><div class="logo" aria-hidden="true">🎁</div><span>交換禮物時間</span></div>
+      <h1>交換禮物<br><span>輪流抽籤</span></h1>
+      <p class="subtitle">只要一台平板，大家就能一起玩。<br>抽到誰，接下來就換誰抽。</p>
+      <div class="pill">✦ 不用登入・不用安裝・一台平板就夠</div>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><span><strong>輸入參加者</strong><br>2～15 人，名字不重複</span></div>
+        <div class="step"><span class="num">2</span><span><strong>輪到誰就由誰抽</strong><br>A 抽到 B → B 接著抽 → …</span></div>
+        <div class="step"><span class="num">3</span><span><strong>每個人都有份</strong><br>不抽到自己，也不會漏掉任何人</span></div>
+      </div>
+      <div class="foot">抽籤紀錄會存在這台平板裡，重新整理也能繼續。請勿在活動中清除瀏覽器資料，換一台裝置也不會自動帶入紀錄。</div>
+    </aside>
+    <main class="main" id="main"><section class="surface" aria-live="polite" id="view"></section></main>
+  </div>
+  <div id="overlay" class="modal-backdrop hidden" aria-hidden="true"></div>
+  <script>
+    'use strict';
+    const KEY='gift-relay-tablet-v1';
+    const LIMIT=15;
+    async function hashPin(pin){if(crypto?.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('gift-relay-admin:'+pin));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}return 'local:'+pin}
+    const byId=(s)=>document.getElementById(s);
+    const escapeHTML=(s)=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const timeFmt=()=>new Date().toLocaleString('zh-TW',{hour12:false});
+    const getRandomInt=(maximum)=>{
+      if(globalThis.crypto?.getRandomValues){
+        const max=0x100000000;const limit=max-(max%maximum);const buf=new Uint32Array(1);
+        do{crypto.getRandomValues(buf)}while(buf[0]>=limit);
+        return buf[0]%maximum;
+      }
+      return Math.floor(Math.random()*maximum);
+    };
+    function parseNames(raw){
+      const names=raw.split(/[\r\n,，、;；]+/).map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean);
+      if(names.length<2||names.length>LIMIT)throw new Error('請輸入 2～15 位參加者，每人一行。');
+      const seen=new Set();
+      for(const name of names){
+        if(name.length>24)throw new Error('姓名請勿超過 24 個字：'+name.slice(0,24)+'…');
+        const key=name.toLocaleLowerCase('zh-TW');
+        if(seen.has(key))throw new Error('姓名不能重複：'+name);
+        seen.add(key);
+      }
+      return names;
+    }
+    function makeCycle(names,startName=''){
+      if(names.length<2||names.length>LIMIT||new Set(names).size!==names.length)throw new Error('參加者資料不正確');
+      const order=[...names];
+      for(let i=order.length-1;i>0;i--){const j=getRandomInt(i+1);[order[i],order[j]]=[order[j],order[i]]}
+      if(startName){const p=order.indexOf(startName);if(p<0)throw new Error('找不到指定的第一位');return [...order.slice(p),...order.slice(0,p)]}
+      return order;
+    }
+    function validState(s){return s&&s.version===1&&Array.isArray(s.order)&&s.order.length>=2&&s.order.length<=LIMIT&&new Set(s.order).size===s.order.length&&Number.isInteger(s.index)&&s.index>=0&&s.index<s.order.length&&['ready','reveal','done'].includes(s.phase)&&typeof s.title==='string'&&typeof s.pinHash==='string'}
+    let state=null;try{const saved=JSON.parse(localStorage.getItem(KEY));if(validState(saved))state=saved}catch{}
+    const persist=()=>{try{if(state)localStorage.setItem(KEY,JSON.stringify(state));else localStorage.removeItem(KEY)}catch(e){console.warn('儲存失敗',e)}};
+    const head=(title,showTools=true)=>`<div class="top"><span class="eyebrow">${escapeHTML(title)}</span>${showTools?'<button class="tool-btn" id="manage">⚙ 活動管理</button>':'<span class="eyebrow">一台平板就能玩</span>'}</div>`;
+    const progress=(completed,total)=>`<div class="progress-meta"><span>已完成 ${completed} / ${total} 位</span><span>${Math.round(completed/total*100)}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${completed/total*100}%"></div></div>`;
+    function render(){
+      if(!state){renderSetup();return}
+      const n=state.order.length,who=state.order[state.index],next=state.order[(state.index+1)%n],isLast=state.index===n-1;
+      let html=head(state.title) + progress(state.index+(state.phase==='ready'?0:1),n);
+      if(state.phase==='ready'){
+        html+=`<div class="center"><div class="avatar" aria-hidden="true">🎁</div><div class="kicker">現在輪到</div><div class="person">${escapeHTML(who)}</div><p class="info">請把平板交給 <strong>${escapeHTML(who)}</strong>，由本人按下按鈕，看看會抽到誰的禮物。</p><button class="primary" id="reveal">我是 ${escapeHTML(who)}，我要抽籤 ✨</button><p class="tiny">每個人只抽一次，抽完就換下一位。</p></div>`;
+      }else if(state.phase==='reveal'){
+        html+=`<div class="center result-card"><div class="kicker">${escapeHTML(who)}，你抽到了</div><div class="person accent">${escapeHTML(next)}</div><div class="result-description">準備的禮物 🎉</div><div class="highlight">${isLast?`這是最後一位！大家都抽完啦！`:`接下來換 <strong>${escapeHTML(next)}</strong> 抽籤`}</div><button class="primary" id="handoff">${isLast?'✅ 完成所有抽籤':`🔒 遮住結果，換 ${escapeHTML(next)} 抽`}</button><p class="tiny">看完後請先遮住結果，再把平板交給下一位。</p></div>`;
+      }else{
+        html+=`<div class="center"><div class="check" aria-hidden="true">🎊</div><h2>大家都抽完了！</h2><p class="info">今天 ${n} 位都抽完了！每個人都會拿到一份禮物，也都有人抽到自己準備的禮物。</p><p class="note">想看看所有人的結果，或準備下一場？請點右上角的「活動管理」。</p></div>`;
+      }
+      byId('view').innerHTML=html;
+      byId('manage').addEventListener('click',()=>showManager());
+      if(state.phase==='ready')byId('reveal').addEventListener('click',()=>{if(state.phase!=='ready')return;state.phase='reveal';persist();render()});
+      if(state.phase==='reveal')byId('handoff').addEventListener('click',()=>{if(state.phase!=='reveal')return;if(state.index===state.order.length-1){state.phase='done'}else{state.index++;state.phase='ready'}persist();render()});
+    }
+    function renderSetup(){
+      byId('view').innerHTML=head('建立活動',false)+`<h2>準備好交換禮物了嗎？</h2><p class="lead">先填好參加名單，再選由誰先抽。抽到的人會接著抽，一台平板輪流用就可以。</p><label class="label" for="event-title">活動名稱</label><input id="event-title" class="field" maxlength="60" placeholder="例如：年末交換禮物" value="年末交換禮物" autocomplete="off"><label class="label" for="names">參加者姓名（每人一行）</label><textarea id="names" class="field" spellcheck="false" autocomplete="off" placeholder="小安\n小美\n阿哲\n小林\n妮妮"></textarea><p class="hint" id="name-count">2～15 人，不能重複姓名。</p><label class="label" for="admin-pin">主辦人密碼（4～8 位數字）</label><input id="admin-pin" class="field" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{4,8}" minlength="4" maxlength="8" placeholder="只在查看結果或重設活動時使用"><p class="hint">這組密碼只供主辦人查看結果或重新開始時使用，抽籤的人不必輸入。</p><label class="label" for="first">由誰先抽？</label><select id="first" class="field"><option value="">🎲 隨機選擇第一位</option></select><div id="setup-error" class="error hidden" role="alert"></div><div class="bar"><button class="primary" id="begin">開始交換禮物 🎁</button></div><p class="tiny">開始後就不能更改名單；請大家輪流使用同一台平板。</p>`;
+      const textarea=byId('names'),select=byId('first'),count=byId('name-count');
+      const update=()=>{
+        const prev=select.value;const names=textarea.value.split(/[\r\n,，、;；]+/).map(x=>x.trim()).filter(Boolean);
+        select.innerHTML='<option value="">🎲 隨機選擇第一位</option>'+names.map((name,i)=>`<option value="${i}">${escapeHTML(name)}</option>`).join('');
+        if(prev!==''&&Number(prev)<names.length)select.value=prev;
+        count.textContent=`目前 ${names.length} 人（上限 ${LIMIT} 人）・不能重複姓名`;
+      };
+      textarea.addEventListener('input',update);
+      byId('begin').addEventListener('click',async()=>{
+        const error=byId('setup-error');error.classList.add('hidden');
+        try{
+          const names=parseNames(textarea.value),title=byId('event-title').value.trim(),pin=byId('admin-pin').value.trim();
+          if(!/^[0-9]{4,8}$/.test(pin))throw new Error('請設定 4～8 位數字的主辦人密碼。');
+          if(!title||title.length>60)throw new Error('活動名稱請填寫 1～60 個字。');
+          const start=select.value===''?'':names[Number(select.value)];
+          if(select.value!==''&&!start)throw new Error('第一位抽籤的人不正確，請重新選擇。');
+          state={version:1,title,pinHash:await hashPin(pin),order:makeCycle(names,start),index:0,phase:'ready',startedAt:new Date().toISOString()};persist();render();
+        }catch(e){error.textContent=e.message;error.classList.remove('hidden')}
+      });
+    }
+    function showManager(authorized=false){
+      if(!state)return;
+      if(!authorized){
+        const el=byId('overlay');
+        el.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="pin-title"><div class="modal-header"><h2 id="pin-title">主辦人驗證</h2><button class="close" id="close-manage" aria-label="關閉">×</button></div><p class="note">請輸入主辦人密碼，才能查看所有結果或重新開始。</p><label class="label" for="unlock-pin">主辦人密碼</label><input class="field" id="unlock-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="請輸入管理密碼"><div id="pin-error" class="error hidden" role="alert">密碼不正確</div><div class="bar"><button class="primary" id="unlock">開啟活動管理</button></div></div>`;
+        el.classList.remove('hidden');el.setAttribute('aria-hidden','false');
+        byId('close-manage').addEventListener('click',closeManager);
+        const verify=async()=>{if((await hashPin(byId('unlock-pin').value))===state.pinHash){showManager(true)}else{byId('pin-error').classList.remove('hidden');byId('unlock-pin').select()}};
+        byId('unlock').addEventListener('click',verify);
+        byId('unlock-pin').addEventListener('keydown',e=>{if(e.key==='Enter')verify()});
+        byId('unlock-pin').focus();return;
+      }
+      const n=state.order.length,completed=state.index+(state.phase==='ready'?0:1),done=state.phase==='done';
+      const list=done?state.order.map((name,i)=>`<li><span>${escapeHTML(name)}</span><span>→ ${escapeHTML(state.order[(i+1)%n])}</span></li>`).join(''):state.order.map(name=>`<li><span>${escapeHTML(name)}</span><span class="tag">已參加</span></li>`).join('');
+      const el=byId('overlay');
+      el.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="manager-title"><div class="modal-header"><h2 id="manager-title">活動管理</h2><button class="close" id="close-manage" aria-label="關閉管理">×</button></div><p class="note">${escapeHTML(state.title)}・建立於 ${escapeHTML(new Date(state.startedAt||Date.now()).toLocaleString('zh-TW'))}</p><div class="stats"><span class="stat">總人數：${n}</span><span class="stat">已抽：${completed}</span><span class="stat">狀態：${done?'已完成':'進行中'}</span></div><p class="note">${done?'所有人的抽籤結果：':'參加名單（全部抽完後才會顯示結果）：'}</p><ul class="rows">${list}</ul>${done?'<button class="secondary" id="download">⬇ 下載抽籤結果</button>':''}<div class="warning"><p class="note">重新開始會清除這次的抽籤紀錄，無法還原。請確認大家都完成後再操作。</p><button class="secondary danger" id="reset">重新開始</button><div id="reset-step" class="hidden"><p class="note">確定要刪掉這次抽籤，重新開始嗎？</p><button class="secondary danger" id="reset-confirm">確定重新開始</button> <button class="secondary" id="reset-cancel">取消</button></div></div></div>`;
+      el.classList.remove('hidden');el.setAttribute('aria-hidden','false');
+      byId('close-manage').addEventListener('click',closeManager);
+      el.addEventListener('click',clickOutside,{once:true});
+      function clickOutside(ev){if(ev.target===el)closeManager();else if(!el.classList.contains('hidden'))el.addEventListener('click',clickOutside,{once:true})}
+      byId('reset').addEventListener('click',()=>byId('reset-step').classList.remove('hidden'));
+      byId('reset-cancel').addEventListener('click',()=>byId('reset-step').classList.add('hidden'));
+      byId('reset-confirm').addEventListener('click',()=>{state=null;persist();closeManager();render()});
+      if(done)byId('download').addEventListener('click',()=>{
+        const escapeCSV=(v)=>'"'+String(v).replace(/"/g,'""')+'"';
+        const rows=[['抽籤的人','抽到誰的禮物'],...state.order.map((name,i)=>[name,state.order[(i+1)%n]])];
+        const csv='\ufeff'+rows.map(a=>a.map(escapeCSV).join(',')).join('\r\n');
+        const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+        const a=document.createElement('a');a.href=url;a.download='交換禮物_完整配對.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      });
+      byId('close-manage').focus();
+    }
+    function closeManager(){const el=byId('overlay');el.classList.add('hidden');el.setAttribute('aria-hidden','true');el.innerHTML='';byId('manage')?.focus()}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!byId('overlay').classList.contains('hidden'))closeManager()});
+    render();
+  </script>
+</body>
+</html>
